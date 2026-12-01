@@ -1,5 +1,4 @@
 plugins {
-    id 'java'
     id 'org.springframework.boot' version '4.1.0' apply(false)
     id 'io.spring.dependency-management' version '1.1.7' apply(false)
 }
@@ -12,7 +11,12 @@ repositories {
     mavenCentral()
 }
 
+def localBuildRoot = new File(System.getProperty("user.home"), ".gradle-builds/${rootProject.name}")
+
 allprojects {
+    // Keep build outputs outside OneDrive to prevent Windows ReparsePoint/sync locks
+    def relativeBuildPath = project == rootProject ? "root" : project.path.substring(1).replace(":", "/")
+    layout.buildDirectory = new File(localBuildRoot, relativeBuildPath)
 
     repositories {
         mavenCentral()
@@ -38,12 +42,14 @@ subprojects {
         apply plugin: 'io.spring.dependency-management'
 
         java {
-            sourceCompatibility = JavaVersion.VERSION_25
-            targetCompatibility = JavaVersion.VERSION_25
+            toolchain {
+                languageVersion = JavaLanguageVersion.of(21)
+            }
         }
 
         tasks.named('test') {
             useJUnitPlatform()
+            failOnNoDiscoveredTests = false
         }
     }
 }

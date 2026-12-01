@@ -2,9 +2,19 @@ server:
   servlet:
     context-path: /springai
 weather:
-  api-key :
-  api-url : http://api.weatherapi.com/v1
+  api-key:
+  api-url: http://api.weatherapi.com/v1
 
 currency-exchange:
-  api-key :
+  api-key:
   base-url: https://openexchangerates.org/api
+
+spring:
+  ai:
+    openai:
+      api-key: ${OPENAI_KEY}
+      chat:
+        options:
+          model: gpt-4o-mini # fast & cheap for learning
+          temperature: 1.0
+          max-completion-tokens: 500

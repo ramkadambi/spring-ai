@@ -32,7 +32,7 @@ spring:
 #    password: password
 #    hikari:
 #      minimumIdle: 1
-      maximumPoolSize: 10
+#      maximumPoolSize: 10
 logging:
   level:
     org:

@@ -1,6 +1,6 @@
 package com.llm.structuredoutputs;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.llm.dto.flight.FlightBooking;
 import com.llm.dto.UserInput;
 import com.llm.dto.soccer.SoccerTeam;
